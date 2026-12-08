@@ -40,6 +40,7 @@ export default function MealSection({
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
             onMealClick?.(meal);
           }
         }}
@@ -49,13 +50,15 @@ export default function MealSection({
         </span>
 
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
+          <div className="flex items-baseline justify-between gap-2">
             <b className="text-body font-bold text-ink">{meal}</b>
-            <span className="text-label font-bold text-ink tabular-nums">
-              {totalKcal > 0 ? `${totalKcal.toLocaleString("vi-VN")} kcal` : ""}
-            </span>
+            {totalKcal > 0 && (
+              <span className="shrink-0 whitespace-nowrap text-label font-bold text-ink tabular-nums">
+                {totalKcal.toLocaleString("vi-VN")} kcal
+              </span>
+            )}
           </div>
-          <p className="text-caption text-ink-muted leading-snug m-0">
+          <p className="text-caption text-ink-muted leading-snug line-clamp-2 break-words m-0">
             {dishSummary}
           </p>
         </div>

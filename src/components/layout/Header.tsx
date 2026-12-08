@@ -23,8 +23,9 @@ export function Logo({ light = false }: { light?: boolean }) {
 
 export default function Header({ title, back, action, onAvatarClick }: HeaderProps) {
   const session = useSession();
+  const centered = Boolean(back && !action);
   return (
-    <header className="app-header">
+    <header className={`app-header ${centered ? "app-header--centered" : ""}`}>
       {back ? (
         <button
           type="button"
@@ -38,17 +39,23 @@ export default function Header({ title, back, action, onAvatarClick }: HeaderPro
         <Logo />
       )}
 
-      <strong className={back ? "text-h2 font-bold text-ink" : "sr-only"}>
+      <strong
+        className={
+          back
+            ? `text-h2 font-bold text-ink ${centered ? "" : "flex-1 text-left"}`
+            : "sr-only"
+        }
+      >
         {title}
       </strong>
 
-      <div className="flex items-center justify-end gap-1">
+      <div className="flex items-center justify-end gap-0.5">
         <ThemeToggle />
         {action}
         {!action && onAvatarClick && (
           <button
             type="button"
-            className="avatar"
+            className="avatar ml-1"
             onClick={onAvatarClick}
             aria-label={`Trang cá nhân của ${session?.name ?? "bạn"}`}
           >

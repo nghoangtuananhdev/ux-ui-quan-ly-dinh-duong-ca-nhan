@@ -71,18 +71,19 @@ export default function CalorieRing({
             r={radius}
             strokeWidth="12"
             strokeLinecap="round"
-            className="stroke-accent-700 fill-none transition-[stroke-dashoffset] duration-400 ease-out"
+            stroke="#9a5217"
+            className="fill-none transition-[stroke-dashoffset] duration-400 ease-out"
             strokeDasharray={circumference}
             strokeDashoffset={overOffset}
           />
         )}
       </svg>
 
-      <figcaption className="absolute inset-0 flex flex-col items-center justify-center text-center select-none pointer-events-none px-2">
-        <span className="text-metric-xl font-extrabold text-white tabular-nums tracking-tight">
+      <figcaption className="absolute inset-0 flex flex-col items-center justify-center text-center select-none pointer-events-none px-4 leading-tight">
+        <span className="text-[1.75rem] leading-none font-extrabold text-white tabular-nums tracking-tight">
           {isOver ? `+${overAmount.toLocaleString("vi-VN")}` : remaining.toLocaleString("vi-VN")}
         </span>
-        <span className="text-caption font-medium text-white/75 mt-0.5">
+        <span className="text-caption font-medium text-white/80 mt-1">
           {isOver ? "kcal vượt mục tiêu" : "kcal còn lại"}
         </span>
       </figcaption>

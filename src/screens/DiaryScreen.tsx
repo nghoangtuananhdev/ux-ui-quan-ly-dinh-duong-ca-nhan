@@ -144,7 +144,11 @@ export default function DiaryScreen({
               <section className="diary-group" key={name}>
                 <div className="group-head flex items-center justify-between mb-2">
                   <h2 className="text-h2 font-bold text-ink">{name}</h2>
-                  <span className="text-label font-bold text-ink tabular-nums">
+                  <span
+                    className={`text-label font-bold tabular-nums ${
+                      groupKcal > 0 ? "text-ink" : "text-ink-muted font-medium"
+                    }`}
+                  >
                     {groupKcal > 0 ? `${groupKcal.toLocaleString("vi-VN")} kcal` : "0 kcal"}
                   </span>
                 </div>

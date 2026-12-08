@@ -91,8 +91,8 @@ export default function SwapScreen({ currentDish, foods, settings, onBack, onCon
                   <Icon name="leaf" size={20} />
                 </span>
                 <div className="flex-1 min-w-0">
-                  <b>{food.name}</b>
-                  <small>
+                  <b className="block leading-snug break-words">{food.name}</b>
+                  <small className="block">
                     {n.kcal} kcal · ≈ {formatPrice(n.price)}
                   </small>
                   <span className="mt-1 flex flex-wrap gap-1.5">

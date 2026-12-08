@@ -118,7 +118,10 @@ export default function PlannerScreen({
                 aria-valuemax={budget}
                 aria-label={`Chi phí ${cost} nghìn trên ngân sách ${budget} nghìn`}
               >
-                <div className="h-full rounded-full bg-brand-700 transition-all" style={{ width: `${Math.min(100, (cost / Math.max(budget, 1)) * 100)}%` }} />
+                <div
+                  className={`h-full rounded-full transition-all ${overBudget ? "bg-accent-500" : "bg-brand-700"}`}
+                  style={{ width: `${Math.min(100, (cost / Math.max(budget, 1)) * 100)}%` }}
+                />
               </div>
               <p className={`m-0 mt-1.5 text-caption ${overBudget ? "text-accent-700 font-bold" : "text-ink-muted"}`}>
                 {overBudget
@@ -141,10 +144,10 @@ export default function PlannerScreen({
                 const logged = dish.status === "logged";
                 return (
                   <section className="rounded-lg border border-line bg-surface p-3.5" key={dish.id}>
-                    <div className="flex items-center justify-between mb-2.5">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span className="text-label font-bold text-ink">{mealTitle(dish.meal)}</span>
                       <em
-                        className={`not-italic rounded-full px-2 py-0.5 text-caption font-bold ${
+                        className={`shrink-0 not-italic rounded-full px-2 py-0.5 text-caption font-bold ${
                           logged ? "bg-brand-100 text-brand-text" : "bg-canvas text-ink-muted"
                         }`}
                       >
@@ -157,7 +160,7 @@ export default function PlannerScreen({
                         <Icon name="leaf" size={20} />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <b className="block text-body font-bold text-ink">{dish.name}</b>
+                        <b className="block text-body font-bold text-ink leading-snug break-words">{dish.name}</b>
                         <small className="block text-caption text-ink-muted">
                           {dish.portion} · {dish.kcal} kcal · ≈ {formatPrice(dish.price)}
                         </small>

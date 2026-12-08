@@ -157,7 +157,7 @@ export default function CustomFoodScreen({ initialName, foods, meal, editing, on
                   role="radio"
                   aria-checked={selectedMeal === m}
                   onClick={() => setSelectedMeal(m)}
-                  className={`min-h-[44px] rounded-md font-bold text-label border cursor-pointer ${
+                  className={`min-h-[44px] px-1 rounded-md font-bold text-label border transition-colors cursor-pointer ${
                     selectedMeal === m ? "bg-brand-900 text-white border-brand-900" : "bg-surface text-ink border-line hover:bg-brand-50"
                   }`}
                 >

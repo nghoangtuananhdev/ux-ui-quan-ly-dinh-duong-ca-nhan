@@ -31,7 +31,7 @@ function Segmented<T extends string>({ label, value, options, onChange }: { labe
             role="radio"
             aria-checked={value === k}
             onClick={() => onChange(k)}
-            className={`min-h-[44px] rounded-md border px-1 text-label font-bold cursor-pointer ${
+            className={`min-h-[44px] rounded-md border px-2 py-1.5 text-label font-bold leading-tight cursor-pointer transition-colors ${
               value === k ? "bg-brand-900 text-white border-brand-900" : "bg-surface text-ink border-line hover:bg-brand-50"
             }`}
           >
@@ -46,24 +46,25 @@ function Segmented<T extends string>({ label, value, options, onChange }: { labe
 export function BmiCard({ body, compact = false }: { body: Body; compact?: boolean }) {
   const bmi = bmiOf(body);
   const band = bmiBand(bmi);
-  // Vị trí trên thang 15–32
-  const pos = Math.min(100, Math.max(0, ((bmi - 15) / 17) * 100));
+  // Vị trí trên thang 15–32 (giữ chấm tròn nằm gọn trong thanh)
+  const rawPos = Math.min(100, Math.max(0, ((bmi - 15) / 17) * 100));
+  const dotPos = Math.min(96, Math.max(4, rawPos));
   return (
     <section className="rounded-lg border border-line bg-surface p-4" aria-label="Chỉ số BMI">
       <div className="flex items-end justify-between gap-3">
-        <div>
+        <div className="shrink-0">
           <span className="block text-caption font-bold uppercase tracking-wider text-ink-muted">BMI</span>
           <b className="text-metric-xl font-extrabold text-ink tabular-nums">{bmi.toLocaleString("vi-VN")}</b>
         </div>
-        <span className="text-right text-label font-bold text-brand-text">{BMI_LABEL[band]}</span>
+        <span className="min-w-0 text-right text-label font-bold leading-snug text-brand-text">{BMI_LABEL[band]}</span>
       </div>
-      <div className="relative mt-3 h-2 rounded-full" style={{ background: "linear-gradient(90deg, var(--color-carbs) 0 20%, var(--color-brand-700) 20% 47%, var(--color-accent-500) 47% 59%, var(--color-protein) 59% 100%)" }} aria-hidden="true">
-        <span className="absolute -top-1 size-4 -translate-x-1/2 rounded-full border-2 border-surface bg-ink shadow-sm" style={{ left: `${pos}%` }} />
+      <div className="relative mt-3 h-2 rounded-full" style={{ background: "linear-gradient(90deg, var(--color-carbs) 0 20.6%, var(--color-brand-700) 20.6% 47.1%, var(--color-accent-500) 47.1% 58.8%, var(--color-protein) 58.8% 100%)" }} aria-hidden="true">
+        <span className="absolute -top-1 size-4 -translate-x-1/2 rounded-full border-2 border-surface bg-ink shadow-sm" style={{ left: `${dotPos}%` }} />
       </div>
-      <div className="mt-1 flex justify-between text-caption text-ink-muted tabular-nums" aria-hidden="true">
-        <span>18,5</span>
-        <span>23</span>
-        <span>25</span>
+      <div className="relative mt-1.5 h-4 text-caption text-ink-muted tabular-nums" aria-hidden="true">
+        <span className="absolute -translate-x-1/2" style={{ left: "20.6%" }}>18,5</span>
+        <span className="absolute -translate-x-1/2" style={{ left: "47.1%" }}>23</span>
+        <span className="absolute -translate-x-1/2" style={{ left: "61%" }}>25</span>
       </div>
       {!compact && (
         <>

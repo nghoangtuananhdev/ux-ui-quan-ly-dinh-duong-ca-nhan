@@ -58,25 +58,25 @@ export default function AuthScreen({ mode, onSwitchMode, onBack, onDone }: AuthS
             <Field label="Tên của bạn" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Ví dụ: Minh Hoàng" error={submitted ? errors.name : undefined} />
           )}
           <Field label="Email" type="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="ban@gmail.com" error={submitted ? errors.email : undefined} />
-          <div className="relative">
-            <Field
-              label="Mật khẩu"
-              type={showPw ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete={isSignup ? "new-password" : "current-password"}
-              hint={isSignup ? "Ít nhất 6 ký tự." : undefined}
-              error={submitted ? errors.password : undefined}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPw((v) => !v)}
-              className="absolute right-2 top-[30px] min-h-[40px] px-2 text-caption font-bold text-brand-text-soft cursor-pointer"
-              aria-label={showPw ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-            >
-              {showPw ? "Ẩn" : "Hiện"}
-            </button>
-          </div>
+          <Field
+            label="Mật khẩu"
+            type={showPw ? "text" : "password"}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete={isSignup ? "new-password" : "current-password"}
+            hint={isSignup ? "Ít nhất 6 ký tự." : undefined}
+            error={submitted ? errors.password : undefined}
+            trailing={
+              <button
+                type="button"
+                onClick={() => setShowPw((v) => !v)}
+                className="min-h-[36px] px-2 -mr-1 text-caption font-bold text-brand-text-soft hover:text-brand-text cursor-pointer"
+                aria-label={showPw ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+              >
+                {showPw ? "Ẩn" : "Hiện"}
+              </button>
+            }
+          />
 
           {formError && (
             <p className="mb-3 flex items-center gap-2 rounded-md bg-danger-tint px-3 py-2.5 text-label text-danger" role="alert">
@@ -98,7 +98,7 @@ export default function AuthScreen({ mode, onSwitchMode, onBack, onDone }: AuthS
               setFormError("");
               onSwitchMode(isSignup ? "login" : "signup");
             }}
-            className="min-h-[44px] font-bold text-brand-text-soft underline underline-offset-4 cursor-pointer"
+            className="inline-flex items-center py-2 font-bold text-brand-text-soft underline underline-offset-4 cursor-pointer"
           >
             {isSignup ? "Đăng nhập" : "Tạo tài khoản"}
           </button>

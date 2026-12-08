@@ -21,7 +21,10 @@ export default function FoodRow({ entry, onClick, onDelete }: FoodRowProps) {
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") onClick();
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
       }}
       className="group w-full min-h-[58px] p-3 rounded-lg border border-line bg-surface hover:border-brand-700/40 flex items-center justify-between gap-3 transition-colors cursor-pointer select-none"
     >
@@ -36,7 +39,7 @@ export default function FoodRow({ entry, onClick, onDelete }: FoodRowProps) {
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <strong className="text-body font-bold text-ink tabular-nums">
+        <strong className="whitespace-nowrap text-body font-bold text-ink tabular-nums">
           {entry.kcal.toLocaleString("vi-VN")} kcal
         </strong>
         <Icon name="chevron" size={18} className="text-ink-muted group-hover:text-ink" />

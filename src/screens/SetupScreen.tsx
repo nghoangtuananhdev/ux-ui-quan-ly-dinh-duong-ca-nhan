@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../components/layout/Header";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
@@ -57,6 +57,11 @@ export default function SetupScreen({
   const [remindMeals, setRemindMeals] = useState(false);
   const v = validateGoals(draftGoal, draftWaterGoal);
 
+  useEffect(() => {
+    document.querySelector(".phone-content")?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
+  }, [step]);
+
   if (step === 0) {
     return (
       <>
@@ -97,9 +102,9 @@ export default function SetupScreen({
           <h1>Ăn uống của bạn thế nào?</h1>
           <p className="muted">Giúp gợi ý thực đơn vừa túi tiền. Bạn có thể bỏ qua.</p>
 
-          <div className="mt-5 mb-2 flex items-end justify-between">
+          <div className="mt-5 mb-2 flex items-end justify-between gap-3">
             <b className="text-body font-bold text-ink">Ngân sách ăn mỗi ngày</b>
-            <b className="text-metric font-bold text-brand-text tabular-nums">{formatPrice(budget)}</b>
+            <b className="shrink-0 text-metric font-bold text-brand-text tabular-nums">{formatPrice(budget)}</b>
           </div>
           <input
             type="range"

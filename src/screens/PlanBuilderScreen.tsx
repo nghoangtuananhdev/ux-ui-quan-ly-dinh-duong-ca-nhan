@@ -60,9 +60,9 @@ export default function PlanBuilderScreen({ initial, onBack, onGenerate }: PlanB
           })}
         </div>
 
-        <div className="mt-6 mb-2 flex items-end justify-between">
+        <div className="mt-6 mb-2 flex items-end justify-between gap-3">
           <h2>Ngân sách mỗi ngày</h2>
-          <b className="text-metric font-bold text-brand-text tabular-nums">{formatPrice(settings.budgetPerDay)}</b>
+          <b className="shrink-0 text-metric font-bold text-brand-text tabular-nums">{formatPrice(settings.budgetPerDay)}</b>
         </div>
         <input
           type="range"

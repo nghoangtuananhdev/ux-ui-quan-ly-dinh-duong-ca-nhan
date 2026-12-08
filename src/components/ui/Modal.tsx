@@ -52,7 +52,7 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-brand-950/60 backdrop-blur-xs transition-opacity duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-950/60 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -62,7 +62,7 @@ export default function Modal({
     >
       <div
         ref={modalRef}
-        className="w-full max-w-sm rounded-xl bg-surface p-6 text-center shadow-lg animate-in fade-in slide-in-from-bottom-4 duration-200"
+        className="w-full max-w-sm max-h-[85%] overflow-y-auto rounded-xl bg-surface p-6 text-center shadow-lg modal-enter"
       >
         <h2 id={ariaLabelledBy} className="text-h2 font-bold text-ink mb-2">
           {title}

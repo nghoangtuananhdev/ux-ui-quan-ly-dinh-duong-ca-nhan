@@ -97,7 +97,12 @@ export default function FoodSearchScreen({
             aria-label="Tìm món ăn"
           />
           {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label="Xóa tìm kiếm">
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="flex size-9 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-canvas hover:text-ink transition-colors"
+              aria-label="Xóa tìm kiếm"
+            >
               <Icon name="close" size={18} />
             </button>
           )}
@@ -121,9 +126,9 @@ export default function FoodSearchScreen({
           <button
             type="button"
             onClick={() => onCreateCustom("")}
-            className="mb-3 flex min-h-[48px] w-full items-center gap-3 rounded-lg border border-dashed border-brand-700/40 bg-brand-50/60 px-3 text-left font-bold text-brand-text hover:bg-brand-50 cursor-pointer"
+            className="mb-3 flex min-h-[48px] w-full items-center gap-3 rounded-lg border border-dashed border-brand-700/40 bg-brand-50/60 px-3 py-2 text-left font-bold text-brand-text hover:bg-brand-50 transition-colors cursor-pointer"
           >
-            <span className="flex size-8 items-center justify-center rounded-md bg-brand-100">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-100">
               <Icon name="plus" size={18} />
             </span>
             Tự tạo món của riêng bạn

@@ -75,12 +75,12 @@ export default function TodayScreen({
         <section className="energy-card space-y-4" aria-label="Tổng quan năng lượng hôm nay">
           <div className="card-top">
             <div>
-              <span className="flex items-center gap-1.5">
+              <span className="flex flex-wrap items-center gap-1.5">
                 Năng lượng đã ghi
                 <button
                   type="button"
                   onClick={() => onExplain("estimate")}
-                  className="hit-area relative inline-flex items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-caption font-semibold text-white/90 hover:bg-white/20 cursor-pointer"
+                  className="hit-area relative inline-flex shrink-0 items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-caption font-semibold text-white/90 hover:bg-white/20 cursor-pointer"
                   aria-label="Vì sao là số ước tính?"
                 >
                   <Icon name="info" size={12} /> ước tính
@@ -90,24 +90,24 @@ export default function TodayScreen({
             <button
               type="button"
               onClick={() => onNavigate("diary")}
-              className="hit-area relative hover:underline flex items-center gap-1 cursor-pointer"
+              className="hit-area relative hover:underline flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
             >
               <span>Xem chi tiết</span>
               <Icon name="chevron" size={14} />
             </button>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-5 pt-1">
+          <div className="flex flex-col @md:flex-row items-center gap-4 pt-1">
             <button
               type="button"
               onClick={() => onExplain("kcal")}
-              className="rounded-full cursor-pointer focus-visible:outline-3 focus-visible:outline-white/60"
+              className="shrink-0 rounded-full cursor-pointer focus-visible:outline-3 focus-visible:outline-white/60"
               aria-label="Giải thích năng lượng"
             >
               <CalorieRing value={totalKcal} total={goals.kcal} size={150} />
             </button>
 
-            <div className="flex-1 w-full space-y-1">
+            <div className="flex-1 min-w-0 w-full space-y-1">
               {(
                 [
                   ["protein", "Chất đạm", sum("protein"), goals.proteinG],
@@ -119,13 +119,13 @@ export default function TodayScreen({
                   key={type}
                   type="button"
                   onClick={() => onExplain(type)}
-                  className="w-full rounded-md px-1.5 py-1 text-left hover:bg-white/8 cursor-pointer"
+                  className="w-full rounded-md px-1.5 py-1 text-left hover:bg-white/8 transition-colors cursor-pointer"
                   aria-label={`${label}: ${Math.round(value)} trên ${total} gam. Chạm để xem giải thích`}
                 >
                   <MacroBar type={type} label={label} value={value} total={total} onDark />
                 </button>
               ))}
-              <p className="m-0 px-1.5 text-caption text-white/60">Chạm vào từng chất để xem giải thích</p>
+              <p className="m-0 px-1.5 pt-0.5 text-caption text-white/65">Chạm vào từng chất để xem giải thích</p>
             </div>
           </div>
 
@@ -157,25 +157,25 @@ export default function TodayScreen({
         <button
           type="button"
           onClick={() => onAddFoodToMeal(nowMeal)}
-          className="mt-4 w-full min-h-[56px] rounded-lg bg-brand-100 text-brand-text px-4 flex items-center justify-between gap-3 font-bold hover:bg-brand-100/80 active:scale-[0.99] transition-all cursor-pointer shadow-xs"
+          className="mt-4 w-full min-h-[56px] rounded-lg bg-brand-100 text-brand-text px-4 py-2.5 flex items-center justify-between gap-3 font-bold hover:bg-brand-100/80 active:scale-[0.99] transition-all cursor-pointer shadow-xs"
         >
-          <span className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-full bg-brand-900 text-white">
+          <span className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-900 text-white">
               <Icon name="plus" size={18} strokeWidth={2.4} />
             </span>
-            <span className="text-left">
-              <span className="block text-body">{ctaLabel}</span>
-              <span className="block text-caption font-medium text-ink-muted">{ctaHint}</span>
+            <span className="text-left min-w-0">
+              <span className="block text-body leading-snug">{ctaLabel}</span>
+              <span className="block text-caption font-medium text-ink-muted leading-snug">{ctaHint}</span>
             </span>
           </span>
-          <Icon name="chevron" size={18} />
+          <Icon name="chevron" size={18} className="shrink-0" />
         </button>
 
         {suggestions.length > 0 && remainingKcal > 0 && (
           <section className="mt-3 rounded-lg border border-line bg-surface p-3.5" aria-label={`Gợi ý cho ${mealPhrase(nowMeal)}`}>
-            <div className="mb-2 flex items-center justify-between gap-2">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
               <b className="flex items-center gap-1.5 text-label font-bold text-ink">
-                <Icon name="sparkle" size={16} className="text-brand-text-soft" />
+                <Icon name="sparkle" size={16} className="shrink-0 text-brand-text-soft" />
                 Gợi ý cho {mealPhrase(nowMeal)}
               </b>
               <span className="text-caption text-ink-muted">{hasBody ? "theo BMI & kcal còn lại" : "theo kcal còn lại"}</span>
@@ -204,7 +204,7 @@ export default function TodayScreen({
               })}
             </div>
             {!hasBody && (
-              <button type="button" onClick={() => onNavigate("profile")} className="mt-2 min-h-[36px] text-caption font-bold text-brand-text-soft underline underline-offset-4 cursor-pointer">
+              <button type="button" onClick={() => onNavigate("profile")} className="mt-1 inline-flex items-center min-h-[44px] text-caption font-bold text-brand-text-soft underline underline-offset-4 cursor-pointer">
                 Thêm chiều cao, cân nặng để gợi ý sát hơn
               </button>
             )}

@@ -8,6 +8,7 @@ export interface BottomNavProps {
   onNavigate: (screen: any) => void;
   onOpenQuickLog: () => void;
   fabRef?: React.RefObject<HTMLButtonElement | null>;
+  fixed?: boolean;
 }
 
 export default function BottomNav({
@@ -15,6 +16,7 @@ export default function BottomNav({
   onNavigate,
   onOpenQuickLog,
   fabRef,
+  fixed = false,
 }: BottomNavProps) {
   const leftTabs: { key: NavScreen; label: string; icon: IconName }[] = [
     { key: "today", label: "Hôm nay", icon: "home" },
@@ -28,7 +30,7 @@ export default function BottomNav({
 
   return (
     <nav
-      className="absolute bottom-0 left-0 right-0 z-30 h-16 bg-surface/95 backdrop-blur-md border-t border-line grid grid-cols-5 items-center px-1 pb-[env(safe-area-inset-bottom)]"
+      className={`${fixed ? "fixed md:hidden" : "absolute"} bottom-0 left-0 right-0 z-30 min-h-16 bg-surface/95 backdrop-blur-md border-t border-line grid grid-cols-5 items-center px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]`}
       aria-label="Thanh điều hướng chính"
     >
       {leftTabs.map((item) => {
@@ -39,7 +41,7 @@ export default function BottomNav({
             type="button"
             onClick={() => onNavigate(item.key)}
             aria-current={isActive ? "page" : undefined}
-            className={`flex flex-col items-center justify-center min-h-[44px] h-full gap-1 transition-colors select-none cursor-pointer ${
+            className={`flex flex-col items-center justify-center min-h-[48px] h-full gap-1 transition-colors select-none cursor-pointer ${
               isActive ? "text-brand-text-soft font-bold" : "text-ink-muted hover:text-ink"
             }`}
           >
@@ -54,7 +56,7 @@ export default function BottomNav({
                 strokeWidth={isActive ? 2.3 : 1.8}
               />
             </span>
-            <span className="text-caption font-semibold leading-none">{item.label}</span>
+            <span className="text-caption font-semibold leading-none whitespace-nowrap">{item.label}</span>
           </button>
         );
       })}
@@ -67,7 +69,7 @@ export default function BottomNav({
           onClick={onOpenQuickLog}
           aria-label="Ghi nhận nhanh"
           aria-haspopup="dialog"
-          className="size-14 -translate-y-3 rounded-full bg-brand-900 text-white shadow-lg hover:bg-brand-800 active:scale-95 transition-all flex items-center justify-center border-4 border-canvas focus-visible:outline-3 focus-visible:outline-brand-700/50 cursor-pointer"
+          className="size-14 -translate-y-3 rounded-full bg-brand-900 text-white shadow-lg hover:bg-brand-800 active:scale-95 transition-all flex items-center justify-center border-4 border-surface focus-visible:outline-3 focus-visible:outline-brand-700/50 cursor-pointer"
         >
           <Icon name="plus" size={24} strokeWidth={2.4} />
         </button>
@@ -81,7 +83,7 @@ export default function BottomNav({
             type="button"
             onClick={() => onNavigate(item.key)}
             aria-current={isActive ? "page" : undefined}
-            className={`flex flex-col items-center justify-center min-h-[44px] h-full gap-1 transition-colors select-none cursor-pointer ${
+            className={`flex flex-col items-center justify-center min-h-[48px] h-full gap-1 transition-colors select-none cursor-pointer ${
               isActive ? "text-brand-text-soft font-bold" : "text-ink-muted hover:text-ink"
             }`}
           >
@@ -96,7 +98,7 @@ export default function BottomNav({
                 strokeWidth={isActive ? 2.3 : 1.8}
               />
             </span>
-            <span className="text-caption font-semibold leading-none">{item.label}</span>
+            <span className="text-caption font-semibold leading-none whitespace-nowrap">{item.label}</span>
           </button>
         );
       })}

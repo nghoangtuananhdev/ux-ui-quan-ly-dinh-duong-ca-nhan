@@ -54,25 +54,29 @@ export default function MacroBar({
       aria-valuenow={Math.round(value)}
       aria-valuemax={Math.round(total)}
       aria-label={`${label}: ${value}g trên mục tiêu ${total}g`}
-      className="w-full space-y-1.5"
+      className="w-full min-w-0 space-y-1.5"
     >
-      <div className="flex items-center justify-between gap-2 text-label whitespace-nowrap">
+      <div className="flex items-baseline justify-between gap-x-2 gap-y-0.5 flex-wrap text-label">
         <span
-          className={`flex items-center gap-1.5 font-medium ${
-            onDark ? "text-white/80" : "text-ink"
+          className={`flex items-center gap-1.5 font-medium shrink-0 ${
+            onDark ? "text-white/85" : "text-ink"
           }`}
         >
-          <span className={`size-2 rounded-full ${style.dot}`} aria-hidden="true" />
+          <span className={`size-2 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
           {label}
         </span>
-        <span className={`tabular-nums font-bold ${onDark ? "text-white" : "text-ink"}`}>
+        <span className={`tabular-nums font-bold shrink-0 ${onDark ? "text-white" : "text-ink"}`}>
           {Math.round(value)}
-          <span className={`font-normal ${onDark ? "text-white/60" : "text-ink-muted"}`}>
+          <span className={`font-normal ${onDark ? "text-white/65" : "text-ink-muted"}`}>
             {" "}
             / {total} g
           </span>
           {isOver && (
-            <span className="ml-1 text-caption text-accent-500 font-bold">
+            <span
+              className={`ml-1 text-caption font-bold ${
+                onDark ? "text-accent-500" : "text-accent-700"
+              }`}
+            >
               (+{Math.round(value - total)})
             </span>
           )}

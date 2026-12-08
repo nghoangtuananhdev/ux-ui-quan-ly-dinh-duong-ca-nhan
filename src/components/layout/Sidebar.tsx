@@ -25,7 +25,7 @@ export default function Sidebar({
   ];
 
   return (
-    <aside className="sticky top-0 h-screen w-60 border-r border-line bg-surface p-4 flex flex-col gap-6 select-none">
+    <aside className="hidden md:flex sticky top-0 h-screen w-60 shrink-0 border-r border-line bg-surface p-4 flex-col gap-6 select-none">
       <div className="pt-2 px-1">
         <Logo />
       </div>
@@ -68,7 +68,7 @@ export default function Sidebar({
 
       <div className="border-t border-line pt-4 px-1">
         <div className="flex items-center gap-3">
-          <span className="avatar">{initials(session?.name ?? "")}</span>
+          <span className="avatar shrink-0">{initials(session?.name ?? "")}</span>
           <div className="min-w-0">
             <b className="block text-body font-bold text-ink leading-snug break-words">{session?.name}</b>
             <span className="text-caption text-ink-muted">Hồ sơ cá nhân</span>

@@ -40,32 +40,35 @@ export default function AppLayout({
   const contentRef = useRef<HTMLDivElement>(null);
 
   const showNav = ["today", "diary", "planner", "progress"].includes(currentScreen);
+  const isAuthScreen = ["welcome", "login", "signup"].includes(currentScreen);
 
   // If in full desktop mode (or widescreen on app mode)
   if (isFullAppView) {
     return (
       <div className="min-h-screen bg-canvas flex">
-        <Sidebar
-          currentScreen={currentScreen}
-          onNavigate={(s) => {
-            onNavigate(s);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          onOpenQuickLog={() => setIsQuickLogOpen(true)}
-        />
+        {!isAuthScreen && (
+          <Sidebar
+            currentScreen={currentScreen}
+            onNavigate={(s) => {
+              onNavigate(s);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            onOpenQuickLog={() => setIsQuickLogOpen(true)}
+          />
+        )}
 
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Top header for desktop view with stage switcher */}
           {isPrototype && (
-            <div className="bg-brand-950 text-white px-6 py-2.5 flex items-center justify-between text-caption">
-              <span className="font-medium opacity-90">
+            <div className="bg-brand-950 text-white px-4 md:px-6 py-2.5 flex items-center justify-between gap-2 text-caption">
+              <span className="font-medium opacity-90 truncate">
                 Chế độ xem ứng dụng đầy đủ (Desktop)
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsFullAppView(false)}
-                  className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer"
+                  className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Quay lại khung điện thoại (390×844)
                 </button>
@@ -73,10 +76,23 @@ export default function AppLayout({
             </div>
           )}
 
-          <div className="flex-1 max-w-[1080px] w-full mx-auto p-6 md:p-8">
+          <div className={`flex-1 w-full mx-auto ${isAuthScreen ? "max-w-[440px]" : "max-w-[1080px] md:p-6 lg:p-8"}`}>
             {children}
           </div>
         </div>
+
+        {showNav && (
+          <BottomNav
+            fixed
+            currentScreen={currentScreen}
+            onNavigate={(s) => {
+              onNavigate(s);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            onOpenQuickLog={() => setIsQuickLogOpen(true)}
+            fabRef={fabRef}
+          />
+        )}
 
         <QuickLogSheet
           isOpen={isQuickLogOpen}

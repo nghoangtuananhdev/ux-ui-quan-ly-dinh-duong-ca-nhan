@@ -40,18 +40,18 @@ export default function QuickLogSheet({
             onClose();
             onAddFood();
           }}
-          className="w-full min-h-[56px] rounded-lg border border-line bg-surface p-3.5 flex items-center justify-between text-left hover:bg-brand-50 transition-colors cursor-pointer"
+          className="w-full min-h-[56px] rounded-lg border border-line bg-surface p-3.5 flex items-center justify-between gap-2 text-left hover:bg-brand-50 transition-colors cursor-pointer"
         >
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-md bg-brand-100 text-brand-text">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-100 text-brand-text">
               <Icon name="plus" size={20} />
             </span>
-            <div>
+            <div className="min-w-0">
               <b className="block text-body font-bold text-ink">Thêm món ăn</b>
-              <span className="text-caption text-ink-muted">Tìm món, chọn khẩu phần Nhỏ/Vừa/Lớn</span>
+              <span className="block text-caption text-ink-muted">Tìm món, chọn khẩu phần Nhỏ/Vừa/Lớn</span>
             </div>
           </div>
-          <Icon name="chevron" size={18} className="text-ink-muted" />
+          <Icon name="chevron" size={18} className="shrink-0 text-ink-muted" />
         </button>
 
         <button
@@ -60,18 +60,18 @@ export default function QuickLogSheet({
             onAddWater(250);
             onClose();
           }}
-          className="w-full min-h-[56px] rounded-lg border border-line bg-water-tint/50 p-3.5 flex items-center justify-between text-left hover:bg-water-tint transition-colors cursor-pointer"
+          className="w-full min-h-[56px] rounded-lg border border-line bg-water-tint/50 p-3.5 flex items-center justify-between gap-2 text-left hover:bg-water-tint transition-colors cursor-pointer"
         >
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-md bg-water text-white">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-water text-white">
               <Icon name="water" size={20} />
             </span>
-            <div>
-              <b className="block text-body font-bold text-water">Thêm nước uống</b>
-              <span className="text-caption text-ink-muted">Ghi nhận 1 cốc nước vừa uống</span>
+            <div className="min-w-0">
+              <b className="block text-body font-bold text-water-text">Thêm nước uống</b>
+              <span className="block text-caption text-ink-muted">Ghi nhận 1 cốc nước vừa uống</span>
             </div>
           </div>
-          <span className="text-label font-bold text-water">+250 ml</span>
+          <span className="shrink-0 whitespace-nowrap text-label font-bold text-water-text">+250 ml</span>
         </button>
 
         <button
@@ -80,18 +80,18 @@ export default function QuickLogSheet({
             onClose();
             onGoPlanner();
           }}
-          className="w-full min-h-[56px] rounded-lg border border-line bg-surface p-3.5 flex items-center justify-between text-left hover:bg-brand-50 transition-colors cursor-pointer"
+          className="w-full min-h-[56px] rounded-lg border border-line bg-surface p-3.5 flex items-center justify-between gap-2 text-left hover:bg-brand-50 transition-colors cursor-pointer"
         >
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-text-soft">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-text-soft">
               <Icon name="calendar" size={20} />
             </span>
-            <div>
+            <div className="min-w-0">
               <b className="block text-body font-bold text-ink">Thực đơn hôm nay</b>
-              <span className="text-caption text-ink-muted">Xem hoặc ghi món theo kế hoạch</span>
+              <span className="block text-caption text-ink-muted">Xem hoặc ghi món theo kế hoạch</span>
             </div>
           </div>
-          <Icon name="chevron" size={18} className="text-ink-muted" />
+          <Icon name="chevron" size={18} className="shrink-0 text-ink-muted" />
         </button>
       </div>
 
@@ -105,7 +105,7 @@ export default function QuickLogSheet({
             {recentFoods.slice(0, 3).map((food) => (
               <div
                 key={food.id}
-                className="flex items-center justify-between p-3 min-h-[54px]"
+                className="flex items-center justify-between gap-2 p-3 min-h-[54px]"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-text-soft">

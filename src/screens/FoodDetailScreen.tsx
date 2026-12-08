@@ -114,9 +114,15 @@ export default function FoodDetailScreen({
               ["fat", "Chất béo", n.fat, "text-fat-text"],
             ] as const
           ).map(([topic, label, value, color]) => (
-            <button key={topic} type="button" onClick={() => onExplain(topic)} className="cursor-pointer text-left" aria-label={`${label} ${value} gam, xem giải thích`}>
+            <button
+              key={topic}
+              type="button"
+              onClick={() => onExplain(topic)}
+              className="cursor-pointer rounded-md py-1 hover:bg-brand-50/70 transition-colors"
+              aria-label={`${label} ${value} gam, xem giải thích`}
+            >
               <span className={`${color} font-semibold`}>{label}</span>
-              <b>{value} g</b>
+              <b className="tabular-nums">{value} g</b>
             </button>
           ))}
         </div>
@@ -143,7 +149,7 @@ export default function FoodDetailScreen({
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => setSelectedMeal(m)}
-                  className={`min-h-[44px] rounded-md font-bold text-label border transition-colors cursor-pointer select-none ${
+                  className={`min-h-[44px] px-1 rounded-md font-bold text-label border transition-colors cursor-pointer select-none ${
                     isSelected ? "bg-brand-900 text-white border-brand-900 shadow-xs" : "bg-surface text-ink border-line hover:bg-brand-50"
                   }`}
                 >

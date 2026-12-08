@@ -71,7 +71,7 @@ export default function Sheet({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col justify-end bg-brand-950/60 backdrop-blur-xs transition-opacity duration-200"
+      className="fixed inset-0 z-40 flex flex-col justify-end bg-brand-950/60 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -81,7 +81,7 @@ export default function Sheet({
     >
       <div
         ref={sheetRef}
-        className="w-full max-w-[440px] mx-auto rounded-t-xl bg-surface p-5 shadow-lg max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-200"
+        className="w-full max-w-[440px] mx-auto rounded-t-xl bg-surface p-5 shadow-lg max-h-[85%] overflow-y-auto sheet-enter"
       >
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" aria-hidden="true" />
         {title && <h2 className="text-h2 font-bold text-ink mb-4">{title}</h2>}

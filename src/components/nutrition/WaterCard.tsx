@@ -26,22 +26,19 @@ export default function WaterCard({
 
   return (
     <section
-      role="progressbar"
-      aria-valuenow={water}
-      aria-valuemax={safeGoal}
       aria-label={`Lượng nước uống: ${water.toLocaleString("vi-VN")} trên ${safeGoal.toLocaleString("vi-VN")} ml`}
       className="rounded-lg bg-water-tint/70 border border-water/15 p-4 space-y-3.5"
     >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-md bg-water text-white shadow-xs">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-water text-white shadow-xs">
             <Icon name="water" size={22} />
           </span>
-          <div>
-            <span className="block text-caption font-semibold text-water uppercase tracking-wider">
+          <div className="min-w-0">
+            <span className="block text-caption font-semibold text-water-text uppercase tracking-wider">
               Nước uống hôm nay
             </span>
-            <b className="text-metric font-bold text-ink">
+            <b className="text-metric font-bold text-ink tabular-nums">
               {water.toLocaleString("vi-VN")}{" "}
               <small className="text-body font-medium text-ink-muted">
                 / {safeGoal.toLocaleString("vi-VN")} ml
@@ -76,7 +73,7 @@ export default function WaterCard({
               className={`h-11 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
                 isFilled
                   ? "bg-water text-white"
-                  : "border-2 border-water/25 bg-surface/50 text-water/40 hover:bg-water/10"
+                  : "border-2 border-water-text/30 bg-surface/60 text-water-text/60 hover:bg-water/15"
               }`}
               title={`${target.toLocaleString("vi-VN")} ml`}
             >

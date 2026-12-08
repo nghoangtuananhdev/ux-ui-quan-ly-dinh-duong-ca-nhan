@@ -60,7 +60,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className={`${phone ? "absolute" : "fixed"} bottom-[88px] left-4 right-4 z-50 mx-auto max-w-sm flex items-center justify-between gap-3 rounded-md bg-ink px-4 py-3 text-canvas shadow-lg duration-200`}
+          className={`${phone ? "absolute" : "fixed"} bottom-[88px] left-4 right-4 z-50 mx-auto max-w-sm flex items-center justify-between gap-3 rounded-lg bg-[#17201c] border border-white/10 px-3.5 py-3 text-[#f8f7f2] shadow-lg toast-enter`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <span
@@ -69,14 +69,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             >
               <Icon name="check" size={14} />
             </span>
-            <span className="text-body font-medium leading-snug break-words">{toast.text}</span>
+            <span className="text-label font-medium leading-snug break-words">{toast.text}</span>
           </div>
 
           {toast.actionLabel && toast.onAction && (
             <button
               type="button"
               onClick={handleAction}
-              className="shrink-0 rounded px-2.5 py-1 text-label font-bold text-accent-500 hover:text-accent-100 hover:bg-white/10 transition-colors cursor-pointer"
+              className="shrink-0 rounded px-2.5 py-1.5 text-label font-bold text-accent-500 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
               {toast.actionLabel}
             </button>

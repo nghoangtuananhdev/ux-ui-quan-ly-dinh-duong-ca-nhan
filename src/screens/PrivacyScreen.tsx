@@ -25,19 +25,19 @@ export default function PrivacyScreen({ counts, email, hasBody, onBack, onClearA
       <main className="screen pad">
         <div className="mb-4 flex gap-3 rounded-lg bg-brand-50 p-3.5">
           <Icon name="shield" size={22} className="shrink-0 text-brand-text-soft" />
-          <p className="m-0 text-label text-brand-text">
-            Thông tin của <b>{email}</b> chỉ dùng để gợi ý món cho riêng bạn và không chia sẻ với ai khác.
+          <p className="m-0 min-w-0 text-label text-brand-text">
+            Thông tin của <b className="break-all">{email}</b> chỉ dùng để gợi ý món cho riêng bạn và không chia sẻ với ai khác.
           </p>
         </div>
 
         <section className="profile-card !p-4">
           <h2 className="mb-3">Chúng tôi lưu</h2>
           <ul className="m-0 grid gap-2 p-0 list-none text-body text-ink">
-            <li className="flex justify-between"><span>Bữa ăn đã ghi</span><b className="tabular-nums">{counts.meals} món</b></li>
-            <li className="flex justify-between"><span>Lần ghi nước uống</span><b className="tabular-nums">{counts.water} lần</b></li>
-            <li className="flex justify-between"><span>Món tự đặt</span><b className="tabular-nums">{counts.custom} món</b></li>
-            <li className="flex justify-between"><span>Chiều cao, cân nặng, tuổi (để tính BMI)</span><b>{hasBody ? "Có" : "Chưa nhập"}</b></li>
-            <li className="flex justify-between"><span>Mục tiêu, thực đơn, nhắc nhở</span><b>Có</b></li>
+            <li className="flex items-baseline justify-between gap-4"><span>Bữa ăn đã ghi</span><b className="shrink-0 tabular-nums">{counts.meals} món</b></li>
+            <li className="flex items-baseline justify-between gap-4"><span>Lần ghi nước uống</span><b className="shrink-0 tabular-nums">{counts.water} lần</b></li>
+            <li className="flex items-baseline justify-between gap-4"><span>Món tự đặt</span><b className="shrink-0 tabular-nums">{counts.custom} món</b></li>
+            <li className="flex items-baseline justify-between gap-4"><span>Chiều cao, cân nặng, tuổi (để tính BMI)</span><b className="shrink-0">{hasBody ? "Có" : "Chưa nhập"}</b></li>
+            <li className="flex items-baseline justify-between gap-4"><span>Mục tiêu, thực đơn, nhắc nhở</span><b className="shrink-0">Có</b></li>
           </ul>
         </section>
 

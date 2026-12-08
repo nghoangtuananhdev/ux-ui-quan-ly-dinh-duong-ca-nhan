@@ -53,11 +53,15 @@ export default function ProgressScreen({ dayTotals, waterFor, goals, onNavigate 
 
   // SVG Chart Metrics
   const chartWidth = 320;
-  const chartHeight = 160;
-  const maxScaleKcal = Math.max(goals.kcal, 2400);
+  const chartHeight = 168;
+  const topPad = 24;
+  const bottomPad = 24;
+  const plotHeight = chartHeight - topPad - bottomPad;
+  const maxDataKcal = Math.max(...days.map((d) => d.kcal), 0);
+  const maxScaleKcal = Math.max(goals.kcal * 1.15, maxDataKcal * 1.1, 2400);
 
-  // Goal line Y coord
-  const goalY = chartHeight - (goals.kcal / maxScaleKcal) * (chartHeight - 30);
+  // Goal line Y coord (chung trục với đỉnh cột bar)
+  const goalY = chartHeight - bottomPad - (goals.kcal / maxScaleKcal) * plotHeight;
 
   return (
     <>
@@ -88,10 +92,21 @@ export default function ProgressScreen({ dayTotals, waterFor, goals, onNavigate 
           <div className="relative pt-2">
             <svg
               viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-              className="w-full h-[160px] overflow-visible"
+              className="w-full h-[168px] overflow-visible"
               role="img"
               aria-label={`Biểu đồ năng lượng tuần, trung bình ${avgKcal} kcal`}
             >
+              {/* Baseline */}
+              <line
+                x1="0"
+                y1={chartHeight - bottomPad}
+                x2={chartWidth}
+                y2={chartHeight - bottomPad}
+                stroke="currentColor"
+                className="text-line"
+                strokeWidth="1"
+              />
+
               {/* Y Axis reference line (Goal) */}
               <line
                 x1="0"
@@ -102,15 +117,15 @@ export default function ProgressScreen({ dayTotals, waterFor, goals, onNavigate 
                 className="text-accent-700"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
-                opacity="0.8"
+                opacity="0.85"
               />
               <text
-                x={chartWidth - 4}
-                y={goalY - 4}
+                x={chartWidth - 2}
+                y={Math.max(12, goalY - 6)}
                 textAnchor="end"
                 className="text-[11px] fill-accent-700 font-bold"
               >
-                Mục tiêu {goals.kcal}
+                Mục tiêu {goals.kcal.toLocaleString("vi-VN")}
               </text>
 
               {/* 7 Bars */}
@@ -120,9 +135,9 @@ export default function ProgressScreen({ dayTotals, waterFor, goals, onNavigate 
                 const x = spacing + i * (colWidth + spacing);
                 const hasData = d.count > 0;
                 const barHeight = hasData
-                  ? (d.kcal / maxScaleKcal) * (chartHeight - 30)
+                  ? Math.max(6, (d.kcal / maxScaleKcal) * plotHeight)
                   : 4;
-                const y = chartHeight - 24 - barHeight;
+                const y = chartHeight - bottomPad - barHeight;
                 const isSelected = selectedDayIndex === i;
 
                 return (
@@ -130,7 +145,10 @@ export default function ProgressScreen({ dayTotals, waterFor, goals, onNavigate 
                     key={d.label}
                     onClick={() => setSelectedDayIndex(i)}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") setSelectedDayIndex(i);
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedDayIndex(i);
+                      }
                     }}
                     role="button"
                     tabIndex={0}
@@ -158,8 +176,8 @@ export default function ProgressScreen({ dayTotals, waterFor, goals, onNavigate 
                         !hasData
                           ? "fill-line-strong"
                           : isSelected
-                          ? "fill-brand-800"
-                          : "fill-brand-700/80 hover:fill-brand-700"
+                          ? "fill-brand-text-soft"
+                          : "fill-brand-700/45 hover:fill-brand-700/70"
                       }`}
                     />
 

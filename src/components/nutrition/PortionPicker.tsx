@@ -44,8 +44,11 @@ export default function PortionPicker({ food, grams, onChange }: PortionPickerPr
                 style={{ width: PLATE[size], height: PLATE[size] * 0.62 }}
               />
               <b className="text-body font-bold">{PORTION_LABELS[size]}</b>
-              <span className="text-caption text-ink-muted tabular-nums">
-                ≈ {g} g · {kcal} kcal
+              <span className="text-caption font-semibold text-ink tabular-nums leading-tight">
+                {kcal} kcal
+              </span>
+              <span className="text-[11px] text-ink-muted tabular-nums leading-tight">
+                ≈ {g} g
               </span>
             </button>
           );

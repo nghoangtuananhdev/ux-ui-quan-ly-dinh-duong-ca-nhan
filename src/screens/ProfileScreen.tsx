@@ -46,7 +46,7 @@ export default function ProfileScreen({ goals, session, body, onSaveBody, onSign
   return (
     <>
       <Header title="Cá nhân" back={onBack} />
-      <main className="screen pad with-nav">
+      <main className="screen pad pb-10">
         <div className="profile-head">
           <span>{initials(session.name)}</span>
           <div className="min-w-0">
@@ -56,7 +56,7 @@ export default function ProfileScreen({ goals, session, body, onSaveBody, onSign
         </div>
 
         <section className="profile-card" aria-label="Chỉ số cơ thể">
-          <div className="section-heading">
+          <div className="section-heading gap-3">
             <div>
               <h2>Chỉ số cơ thể</h2>
               <span>Dùng để tính BMI và gợi ý món</span>
@@ -150,25 +150,25 @@ export default function ProfileScreen({ goals, session, body, onSaveBody, onSign
             Lưu thay đổi
           </Button>
 
-          <div className="mt-4 pt-3 border-t border-line text-caption text-ink-muted flex items-center justify-between gap-2">
+          <div className="mt-4 pt-3 border-t border-line text-caption text-ink-muted flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <span>Mục tiêu dinh dưỡng ước tính</span>
-            <span className="font-bold text-ink text-right">
+            <span className="font-bold text-ink tabular-nums">
               Đạm {goals.proteinG} g · Tinh bột {goals.carbsG} g · Béo {goals.fatG} g
             </span>
           </div>
         </section>
 
-        <div className="grid gap-2 mb-2">
+        <div className="rounded-lg border border-line bg-surface overflow-hidden mb-2">
           {rows.map((r) => (
             <button key={r.key} type="button" className="settings-row" onClick={() => onNavigate(r.key)}>
               <span>
-                <Icon name={r.icon} size={20} className="text-brand-text-soft" />
-                <span className="text-left">
+                <Icon name={r.icon} size={20} className="shrink-0 text-brand-text-soft" />
+                <span className="text-left min-w-0">
                   <b className="block">{r.label}</b>
                   <small className="block text-caption text-ink-muted">{r.desc}</small>
                 </span>
               </span>
-              <Icon name="chevron" size={18} className="text-ink-muted" />
+              <Icon name="chevron" size={18} className="shrink-0 text-ink-muted" />
             </button>
           ))}
         </div>
